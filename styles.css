@@ -1,0 +1,177 @@
+:root {
+  --bg-main: #0f1020;
+  --bg-panel: #17192e;
+  --text-main: #f4f6ff;
+  --text-soft: #b6bddf;
+  --accent-cyan: #35d0ff;
+  --accent-pink: #ff62c0;
+  --accent-gold: #ffd166;
+  --accent-violet: #9f7bff;
+  --border-glow: rgba(159, 123, 255, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Palatino Linotype", "Book Antiqua", "URW Palladio L", serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at 15% 20%, rgba(53, 208, 255, 0.17), transparent 35%),
+    radial-gradient(circle at 85% 12%, rgba(255, 98, 192, 0.2), transparent 35%),
+    radial-gradient(circle at 75% 80%, rgba(159, 123, 255, 0.18), transparent 35%),
+    var(--bg-main);
+}
+
+a {
+  color: inherit;
+}
+
+.container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+
+.site-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.site-title {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+.site-subtitle {
+  margin: 0.6rem auto 0;
+  max-width: 640px;
+  color: var(--text-soft);
+  font-size: 1.05rem;
+}
+
+.actions {
+  margin-top: 1.35rem;
+  display: flex;
+  justify-content: center;
+}
+
+.random-btn {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: linear-gradient(120deg, var(--accent-pink), var(--accent-violet));
+  color: #fff;
+  font-size: 1rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 220ms ease, filter 220ms ease;
+}
+
+.random-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 22px rgba(159, 123, 255, 0.4);
+  filter: brightness(1.06);
+}
+
+.poem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  gap: 1rem;
+}
+
+.poem-card {
+  display: block;
+  text-decoration: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 1rem 1rem 1.1rem;
+  min-height: 180px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.poem-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(130deg, rgba(53, 208, 255, 0.2), rgba(255, 98, 192, 0.2), rgba(255, 209, 102, 0.18));
+  opacity: 0;
+  transition: opacity 240ms ease;
+  pointer-events: none;
+}
+
+.poem-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-glow);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.poem-card:hover::before {
+  opacity: 1;
+}
+
+.poem-card h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.35rem;
+  position: relative;
+  z-index: 1;
+}
+
+.poem-card p {
+  margin: 0;
+  color: var(--text-soft);
+  line-height: 1.55;
+  position: relative;
+  z-index: 1;
+}
+
+.poem-page {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 1.5rem;
+}
+
+.poem-panel {
+  width: min(760px, 100%);
+  background: var(--bg-panel);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+  padding: 2rem 1.4rem;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+}
+
+.poem-panel h1 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  text-align: center;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.poem-lines {
+  text-align: center;
+  line-height: 1.9;
+  font-size: 1.1rem;
+  color: #f7f7ff;
+}
+
+.back-link {
+  margin-top: 1.4rem;
+  display: inline-block;
+  color: var(--accent-gold);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.back-link:hover {
+  color: #ffe193;
+  border-color: #ffe193;
+}

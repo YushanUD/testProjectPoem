@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morning Light</title>
+  <style>
+    :root {
+      --sunset-orange: #ff9a5a;
+      --sunset-pink: #f06aa9;
+      --deep-purple: #34194d;
+      --soft-cream: #fff8f2;
+      --muted-lavender: #e8d9f6;
+      --card-overlay: rgba(24, 12, 36, 0.48);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 20% 20%, #ffd3aa 0%, transparent 40%),
+        radial-gradient(circle at 80% 30%, #ff9ec6 0%, transparent 45%),
+        linear-gradient(135deg, var(--sunset-orange) 0%, var(--sunset-pink) 45%, var(--deep-purple) 100%);
+      color: var(--soft-cream);
+      font-family: "Palatino Linotype", "Book Antiqua", "URW Palladio L", serif;
+      line-height: 1.7;
+      padding: 2rem 1.25rem;
+    }
+
+    .poem-shell {
+      width: min(760px, 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 18px 45px rgba(10, 4, 18, 0.35);
+      overflow: hidden;
+    }
+
+    header {
+      padding: 2rem 2rem 1rem;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.15), transparent);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      letter-spacing: 0.04em;
+      color: #fff4eb;
+      text-shadow: 0 3px 10px rgba(18, 9, 28, 0.35);
+    }
+
+    .subtitle {
+      margin-top: 0.4rem;
+      color: var(--muted-lavender);
+      font-size: 0.98rem;
+      opacity: 0.95;
+    }
+
+    main {
+      padding: 1rem 2rem 2rem;
+      background: var(--card-overlay);
+    }
+
+    .stanza {
+      margin: 1.2rem auto;
+      max-width: 560px;
+      font-size: clamp(1.08rem, 1.7vw, 1.28rem);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeInUp 0.9s ease forwards;
+    }
+
+    .stanza:nth-of-type(2) {
+      animation-delay: 0.45s;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem 1.5rem 1.3rem;
+      font-size: 0.9rem;
+      color: #f0dcf9;
+      opacity: 0.85;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(0, 0, 0, 0.15);
+    }
+  </style>
+</head>
+<body>
+  <article class="poem-shell">
+    <header>
+      <h1>Morning Light</h1>
+      <div class="subtitle">A quiet moment at dawn</div>
+    </header>
+
+    <main>
+      <section class="stanza">
+        <div>Morning spills across the floor,</div>
+        <div>Quiet light through half-closed doors.</div>
+      </section>
+      <section class="stanza">
+        <div>In this pause, the world feels new—</div>
+        <div>A small, bright breath, and sky-blue.</div>
+      </section>
+    </main>
+
+    <footer>Tuesday, Mar 3, 2026</footer>
+  </article>
+</body>
+</html>
